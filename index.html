@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Eternal Vows - Premier Wedding Event Planning and Design. Creating unforgettable moments.">
+    <title>Qabool Hai| Luxury Wedding Event Planners</title>
+    
+    <!-- External Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://tse2.mm.bing.net/th/id/OIP.3go8ksiMcgTMNkm8KKVUygHaHa?pid=Api&h=220&P=0" rel="stylesheet">
+    
+    <!-- Icon Library (FontAwesome CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* =========================================
+           1. CSS VARIABLES & RESET
+           ========================================= */
+        :root {
+            --primary-color: #D4AF37; /* Metallic Gold */
+            --primary-dark: #A57A20; /* Deeper gold */
+            --secondary-color: #3B2B12; /* Warm espresso */
+            --secondary-light: #8C6B2A;
+            --text-dark: #3A2E13;
+            --text-light: #F7F2E9;
+            --bg-light: #FEF8EE;
+            --bg-off-white: #FFF5E0;
+            --bg-dark: #1C160F;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Montserrat', sans-serif;
+            --transition-speed: 0.3s;
+            --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+            --border-radius: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: #555;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-speed);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Utility Classes */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-header .subtitle {
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-color);
+            margin: 15px auto 0;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+
+        .btn-dark {
+            background-color: var(--secondary-color);
+            color: #fff;
+        }
+
+        .btn-dark:hover {
+            background-color: var(--primary-color);
+        }
+
+        /* =========================================
+           2. NAVIGATION
+           ========================================= */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: transparent;
+            transition: all 0.4s ease;
+            padding: 20px 0;
+        }
+
+        .navbar.scrolled {
+            background-color: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--primary-color);
+        }
+
+        .navbar.scrolled .logo {
+            color: var(--secondary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links li a {
+            color: #fff;
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+        }
+
+        .navbar.scrolled .nav-links li a {
+            color: var(--secondary-color);
+        }
+
+        .nav-links li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: width 0.3s;
+        }
+
+        .nav-links li a:hover::after,
+        .nav-links li a.active::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .navbar.scrolled .mobile-menu-btn {
+            color: var(--secondary-color);
+        }
+
+        /* =========================================
+           3. HERO SECTION
+           ========================================= */
+        .hero {
+            height: 100vh;
+            width: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://i.pinimg.com/originals/d3/ed/83/d3ed8371d7c85c21b782e934c8bf1f55.jpg') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 20px;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: #fff;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #eee;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            color: #fff;
+            font-size: 2rem;
+        }
+
+        /* =========================================
+           4. ABOUT & STATS
+           ========================================= */
+        .about-section {
+            background-color: var(--bg-light);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-img-wrapper {
+            position: relative;
+        }
+
+        .about-img-wrapper img {
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+
+        .about-img-badge {
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 30px;
+            border-radius: 50%;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .about-img-badge span {
+            display: block;
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .about-img-badge small {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .stats-section {
+            background-color: var(--secondary-color);
+            color: #fff;
+            padding: 60px 0;
+        }
+
+        .stats-grid {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+        }
+
+        .stat-item p {
+            color: #ccc;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+
+        /* =========================================
+           5. SERVICES
+           ========================================= */
+        .services-section {
+            background-color: var(--bg-off-white);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            transition: var(--transition-speed);
+            border: 1px solid #eee;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--box-shadow);
+            border-color: var(--primary-color);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(212, 175, 55, 0.1);
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 25px;
+            transition: var(--transition-speed);
+        }
+
+        .service-card:hover .service-icon {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+        }
+
+        .service-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* =========================================
+           6. PORTFOLIO / GALLERY
+           ========================================= */
+        .gallery-section {
+            background-color: var(--bg-light);
+        }
+
+        .gallery-filter {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: none;
+            border: 1px solid #ddd;
+            padding: 8px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            transition: var(--transition-speed);
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background-color: var(--primary-color);
+            color: #fff;
+            border-color: var(--primary-color);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            height: 300px;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(26, 37, 48, 0.7);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay h4 {
+            color: var(--primary-color);
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay h4 {
+            transform: translateY(0);
+        }
+
+        /* =========================================
+           7. TEAM
+           ========================================= */
+        .team-section {
+            background-color: var(--bg-off-white);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .team-card {
+            background: #fff;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: var(--transition-speed);
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .team-img {
+            height: 300px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .team-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .team-info {
+            padding: 25px;
+        }
+
+        .team-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .team-info .role {
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .social-icons a {
+            color: #999;
+            margin: 0 8px;
+            font-size: 0.9rem;
+        }
+
+        .social-icons a:hover {
+            color: var(--primary-color);
+        }
+
+        /* =========================================
+           8. TESTIMONIALS
+           ========================================= */
+        .testimonials-section {
+            background: linear-gradient(rgba(26, 37, 48, 0.9), rgba(26, 37, 48, 0.9)), url('https://picsum.photos/seed/weddingbg/1920/600.jpg') fixed center center/cover;
+            color: #fff;
+        }
+
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonial-slide {
+            text-align: center;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .testimonial-slide.active {
+            display: block;
+        }
+
+        .quote-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .testimonial-text {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .client-info img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            border: 2px solid var(--primary-color);
+        }
+
+        .client-info h4 {
+            color: #fff;
+            font-size: 1.1rem;
+            margin-bottom: 0;
+        }
+
+        .client-info span {
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        .slider-dots {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .dot {
+            height: 12px;
+            width: 12px;
+            background-color: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: inline-block;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .dot.active {
+            background-color: var(--primary-color);
+        }
+
+        /* =========================================
+           9. PRICING
+           ========================================= */
+        .pricing-section {
+            background-color: var(--bg-light);
+        }
+
+        .pricing-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .pricing-card {
+            background: #fff;
+            border-radius: var(--border-radius);
+            padding: 40px;
+            width: 350px;
+            text-align: center;
+            border: 1px solid #eee;
+            transition: var(--transition-speed);
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            transform: scale(1.05);
+            border: 2px solid var(--primary-color);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            z-index: 2;
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 5px 20px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin: 20px 0;
+            font-family: var(--font-heading);
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: #777;
+            font-weight: 400;
+            font-family: var(--font-body);
+        }
+
+        .pricing-features {
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            margin-bottom: 12px;
+            color: #555;
+            display: flex;
+            align-items: center;
+        }
+
+        .pricing-features li i {
+            color: var(--primary-color);
+            margin-right: 10px;
+        }
+
+        .pricing-features li.disabled {
+            color: #aaa;
+            text-decoration: line-through;
+        }
+
+        /* =========================================
+           10. FAQ SECTION
+           ========================================= */
+        .faq-section {
+            background-color: var(--bg-off-white);
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: #fff;
+            margin-bottom: 15px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--secondary-color);
+            transition: background 0.3s;
+        }
+
+        .faq-question:hover {
+            background-color: #fcfcfc;
+        }
+
+        .faq-question i {
+            color: var(--primary-color);
+            transition: transform 0.3s;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            padding: 0 25px;
+            background-color: #fff;
+        }
+
+        .faq-answer p {
+            padding-bottom: 20px;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px; /* Approximate height */
+        }
+
+        /* =========================================
+           11. CONTACT & FOOTER
+           ========================================= */
+        .contact-section {
+            background-color: var(--bg-light);
+        }
+
+        .contact-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-form {
+            flex: 1.5;
+            min-width: 300px;
+            background: #fff;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(212, 175, 55, 0.1);
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .info-content h4 {
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-dark);
+            color: #ccc;
+            padding: 70px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-about h3 {
+            color: #fff;
+            margin-bottom: 20px;
+        }
+
+        .footer-links h4, .footer-newsletter h4 {
+            color: #fff;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--primary-color);
+            padding-left: 5px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            margin-top: 15px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 5px 0 0 5px;
+            outline: none;
+        }
+
+        .newsletter-form button {
+            background-color: var(--primary-color);
+            color: #fff;
+            border: none;
+            padding: 0 15px;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .newsletter-form button:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+        }
+
+        /* Back to top */
+        #backToTop {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--primary-color);
+            color: #fff;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 999;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        #backToTop.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        #backToTop:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+
+        /* =========================================
+           12. ANIMATIONS
+           ========================================= */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+            40% { transform: translateY(-10px) translateX(-50%); }
+            60% { transform: translateY(-5px) translateX(-50%); }
+        }
+
+        /* Scroll Reveal Utility */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================
+           13. RESPONSIVE MEDIA QUERIES
+           ========================================= */
+        @media (max-width: 992px) {
+            .hero h1 { font-size: 3rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            .about-img-wrapper { order: -1; margin-bottom: 30px; }
+            .pricing-card.featured { transform: scale(1); }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background-color: #fff;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+                transition: right 0.4s ease;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links li a {
+                color: var(--secondary-color);
+                font-size: 1.2rem;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+                z-index: 1001;
+            }
+
+            /* Hamburger animation toggle */
+            .mobile-menu-btn.open i::before {
+                content: "\f00d"; /* Close icon */
+            }
+
+            .hero h1 { font-size: 2.5rem; }
+            
+            .contact-wrapper { flex-direction: column; }
+        }
+
+        @media (max-width: 480px) {
+            .section-header h2 { font-size: 2rem; }
+            .hero h1 { font-size: 2rem; }
+            .btn { padding: 12px 25px; font-size: 0.8rem; }
+            .stats-grid { flex-direction: column; gap: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-rings-wedding"></i> Qabool Hai
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#contact" class="btn btn-primary" style="padding: 8px 20px; color: #fff;">Book Now</a></li>
+            </ul>
+            <div class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Crafting Unforgettable Moments of Love</h1>
+            <p>We turn your dream wedding into a breathtaking reality. From intimate gatherings to grand celebrations, we design perfection.</p>
+            <a href="#portfolio" class="btn btn-primary">Our Portfolio</a>
+            <a href="#contact" class="btn btn-outline">Get in Touch</a>
+        </div>
+        <a href="#about" class="scroll-down">
+            <i class="fa-solid fa-chevron-down"></i>
+        </a>
+    </section>
+
+    <!-- Stats Section -->
+    <div class="stats-section">
+        <div class="container stats-grid">
+            <div class="stat-item reveal">
+                <h3 data-target="1500">0</h3>
+                <p>Weddings Planned</p>
+            </div>
+            <div class="stat-item reveal">
+                <h3 data-target="25">0</h3>
+                <p>Years Experience</p>
+            </div>
+            <div class="stat-item reveal">
+                <h3 data-target="50">0</h3>
+                <p>Expert Planners</p>
+            </div>
+            <div class="stat-item reveal">
+                <h3 data-target="100">0</h3>
+                <p>Global Venues</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="section-padding about-section">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-img-wrapper reveal">
+                    <img src="https://media.weddingz.in/images/8c3b87e487efef55e2c3301c32fd895d/best-wedding-reception-halls-in-panvel-for-an-ecstatic-celebration.jpg">
+                    <div class="about-img-badge">
+                        <span>25</span>
+                        <small>Years of<br>Excellence</small>
+                    </div>
+                </div>
+                <div class="about-content reveal">
+                    <div class="section-header" style="text-align: left; margin: 0;">
+                        <span class="subtitle">Who We Are</span>
+                        <h2>We Create Stories You Will Treasure Forever</h2>
+                    </div>
+                    <p style="margin-top: 20px;">At Eternal Vows, we believe that every love story is unique. Our dedicated team of wedding planners and designers work tirelessly to ensure that your special day reflects your personality, style, and love for one another.</p>
+                    <p>From the initial consultation to the final farewell, we handle every detail with precision and care, allowing you to enjoy the magic of the moment stress-free.</p>
+                    
+                    <ul style="margin-top: 20px; margin-bottom: 30px;">
+                        <li style="margin-bottom: 10px;"><i class="fa-solid fa-check" style="color: var(--primary-color); margin-right: 10px;"></i> Personalized Wedding Planning</li>
+                        <li style="margin-bottom: 10px;"><i class="fa-solid fa-check" style="color: var(--primary-color); margin-right: 10px;"></i> World-Class Vendor Management</li>
+                        <li style="margin-bottom: 10px;"><i class="fa-solid fa-check" style="color: var(--primary-color); margin-right: 10px;"></i> Exquisite Decor & Floral Design</li>
+                    </ul>
+                    <a href="#team" class="btn btn-dark">Meet Our Team</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section-padding services-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="subtitle">What We Do</span>
+                <h2>Our Premium Services</h2>
+            </div>
+
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-card reveal">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-pen-ruler"></i>
+                    </div>
+                    <h3>Event Design</h3>
+                    <p>Complete conceptualization and design styling, from color palettes to floor plans, creating a cohesive aesthetic.</p>
+                    <a href="#" class="service-link">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <!-- Service 2 -->
+                <div class="service-card reveal">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-champagne-glasses"></i>
+                    </div>
+                    <h3>Full Planning</h3>
+                    <p>Comprehensive planning from start to finish. We handle logistics, vendors, budgets, and timelines.</p>
+                    <a href="#" class="service-link">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <!-- Service 3 -->
+                <div class="service-card reveal">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-camera"></i>
+                    </div>
+                    <h3>Photography</h3>
+                    <p>Capturing every candid smile and tear. We partner with top photographers to document your day perfectly.</p>
+                    <a href="#" class="service-link">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <!-- Service 4 -->
+                <div class="service-card reveal">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-utensils"></i>
+                    </div>
+                    <h3>Catering</h3>
+                    <p>An exquisite culinary experience tailored to your tastes, featuring world-renowned chefs and diverse menus.</p>
+                    <a href="#" class="service-link">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <!-- Service 5 -->
+                <div class="service-card reveal">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-music"></i>
+                    </div>
+                    <h3>Entertainment</h3>
+                    <p>From live bands to DJs and lighting effects, we keep the energy high and the dance floor full.</p>
+                    <a href="#" class="service-link">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <!-- Service 6 -->
+                <div class="service-card reveal">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-plane-departure"></i>
+                    </div>
+                    <h3>Destination Weddings</h3>
+                    <p>Expert coordination for weddings in exotic locations, handling travel and logistics for guests.</p>
+                    <a href="#" class="service-link">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="section-padding gallery-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="subtitle">Our Gallery</span>
+                <h2>Captured Moments</h2>
+            </div>
+
+            <div class="gallery-filter reveal">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="ceremony">Ceremony</button>
+                <button class="filter-btn" data-filter="reception">Reception</button>
+                <button class="filter-btn" data-filter="decoration">Decoration</button>
+            </div>
+
+            <div class="gallery-grid reveal">
+                <!-- Gallery Items -->
+                <div class="gallery-item" data-category="ceremony">
+                    <img src="https://images.ctfassets.net/f03p2kuux1j7/3MBmZszqXJOPIlBtnTKnbw/b90e6f22f1bcd4da0200a473dbbfc1e0/4930.png?w=2400&q=50" alt="Wedding Ceremony">
+                    <div class="gallery-overlay">
+                        <h4>Garden Vows</h4>
+                        <p>Ceremony</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="reception">
+                    <img src="https://thearchitectsdiary.com/wp-content/uploads/2023/03/Andspaces-1-1024x682.jpg" alt="Reception Party">
+                    <div class="gallery-overlay">
+                        <h4>Grand Ballroom</h4>
+                        <p>Reception</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="decoration">
+                    <img src="https://cdn0.weddingwire.com/vendor/742530/3_2/960/jpg/br_51_2035247-166386099135168.jpeg" alt="Floral Arrangement">
+                    <div class="gallery-overlay">
+                        <h4>Floral Arches</h4>
+                        <p>Decoration</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="ceremony">
+                    <img src="https://cdn0.weddingwire.in/vendor/9850/3_2/640/jpg/banquet-halls-nandan-kanan-by-m-square-hotels-banquet-hall-2_15_419850-166082291590451.jpeg" alt="Beach Wedding">
+                    <div class="gallery-overlay">
+                        <h4>Beach Sunset</h4>
+                        <p>Ceremony</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="reception">
+                    <img src="https://i.pinimg.com/originals/df/3c/d0/df3cd0ec9b18db76c662a538e8b624d8.jpg" alt="Cake Cutting">
+                    <div class="gallery-overlay">
+                        <h4>Sweet Treats</h4>
+                        <p>Reception</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="decoration">
+                    <img src="https://www.wedding-spot.com/blog/sites/wsblog/files/images/migrated/78-Fitroy%2Bwedding%2Bvenue.jpg" alt="Table Setting">
+                    <div class="gallery-overlay">
+                        <h4>Table Settings</h4>
+                        <p>Decoration</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center" style="margin-top: 40px;">
+                <a href="#" class="btn btn-dark">View Full Gallery</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="section-padding team-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="subtitle">The Experts</span>
+                <h2>Meet Our Planners</h2>
+            </div>
+            
+            <div class="team-grid">
+                <!-- Team Member 1 -->
+                <div class="team-card reveal">
+                    <div class="team-img">
+                        <img src="https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/133ef3152086289.6317ab0d408b5.jpg" alt="Team Member">
+                    </div>
+                    <div class="team-info">
+                        <h4>Sophia Rossi</h4>
+                        <span class="role">Lead Planner</span>
+                        <div class="social-icons">
+                            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Team Member 2 -->
+                <div class="team-card reveal">
+                    <div class="team-img">
+                        <img src="https://skylighthall.com/wp-content/uploads/2022/09/wedding-set-up-1.jpg" alt="Team Member">
+                    </div>
+                    <div class="team-info">
+                        <h4>James Carter</h4>
+                        <span class="role">Creative Director</span>
+                        <div class="social-icons">
+                            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fa-brands fa-pinterest"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Team Member 3 -->
+                <div class="team-card reveal">
+                    <div class="team-img">
+                        <img src="https://i.pinimg.com/736x/9e/f9/2f/9ef92f371c50e5757192fd194f20b471.jpg" alt="Team Member">
+                    </div>
+                    <div class="team-info">
+                        <h4>Elena Gomez</h4>
+                        <span class="role">Design Specialist</span>
+                        <div class="social-icons">
+                            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Team Member 4 -->
+                <div class="team-card reveal">
+                    <div class="team-img">
+                        <img src="https://newdoor.pk/wp-content/uploads/2023/10/Top-5-Marriage-Halls-in-Jhelum-convert.io_.webp" alt="Team Member">
+                    </div>
+                    <div class="team-info">
+                        <h4>David Chen</h4>
+                        <span class="role">Logistics Manager</span>
+                        <div class="social-icons">
+                            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section-padding testimonials-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="subtitle" style="color: var(--primary-color);">Testimonials</span>
+                <h2 style="color: #fff;">Happy Couples</h2>
+            </div>
+
+            <div class="testimonial-slider reveal">
+                <!-- Slide 1 -->
+                <div class="testimonial-slide active">
+                    <i class="fa-solid fa-quote-left quote-icon"></i>
+                    <p class="testimonial-text">"Eternal Vows made our dream wedding a reality. Every detail was perfect, from the flowers to the music. We didn't have to worry about a thing!"</p>
+                    <div class="client-info">
+                        <img src="https://picsum.photos/seed/couple1/100/100.jpg" alt="Client">
+                        <h4>Sarah & Michael</h4>
+                        <span>Married in Summer 2023</span>
+                    </div>
+                </div>
+                <!-- Slide 2 -->
+                <div class="testimonial-slide">
+                    <i class="fa-solid fa-quote-left quote-icon"></i>
+                    <p class="testimonial-text">"Professional, creative, and incredibly organized. They handled our destination wedding flawlessly. Our guests are still talking about it!"</p>
+                    <div class="client-info">
+                        <img src="https://picsum.photos/seed/couple2/100/100.jpg" alt="Client">
+                        <h4>Emily & Daniel</h4>
+                        <span>Married in Tuscany</span>
+                    </div>
+                </div>
+                <!-- Slide 3 -->
+                <div class="testimonial-slide">
+                    <i class="fa-solid fa-quote-left quote-icon"></i>
+                    <p class="testimonial-text">"I never thought planning a wedding could be this stress-free. The team was supportive every step of the way. Highly recommended!"</p>
+                    <div class="client-info">
+                        <img src="https://picsum.photos/seed/couple3/100/100.jpg" alt="Client">
+                        <h4>Jessica & Ryan</h4>
+                        <span>Married in Autumn 2022</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slider-dots">
+                <span class="dot active" onclick="currentSlide(0)"></span>
+                <span class="dot" onclick="currentSlide(1)"></span>
+                <span class="dot" onclick="currentSlide(2)"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="section-padding pricing-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="subtitle">Investment</span>
+                <h2>Wedding Packages</h2>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Silver Package -->
+                <div class="pricing-card reveal">
+                    <h3>Silver Package</h3>
+                    <div class="price">$25,00<span>/start</span></div>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> Month-of Coordination</li>
+                        <li><i class="fa-solid fa-check"></i> Timeline Creation</li>
+                        <li><i class="fa-solid fa-check"></i> Vendor Referrals</li>
+                        <li class="disabled"><i class="fa-solid fa-xmark"></i> Full Design Service</li>
+                        <li class="disabled"><i class="fa-solid fa-xmark"></i> Budget Management</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline" style="border-color: #ddd; color: var(--secondary-color);">Choose Silver</a>
+                </div>
+
+                <!-- Gold Package -->
+                <div class="pricing-card featured reveal">
+                    <div class="popular-badge">Most Popular</div>
+                    <h3>Gold Package</h3>
+                    <div class="price">$50,000<span>/start</span></div>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> Partial Planning</li>
+                        <li><i class="fa-solid fa-check"></i> Design & Decor Concept</li>
+                        <li><i class="fa-solid fa-check"></i> Vendor Management</li>
+                        <li><i class="fa-solid fa-check"></i> Rehearsal Coordination</li>
+                        <li class="disabled"><i class="fa-solid fa-xmark"></i> Full Guest Management</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary">Choose Gold</a>
+                </div>
+
+                <!-- Platinum Package -->
+                <div class="pricing-card reveal">
+                    <h3>Platinum Package</h3>
+                    <div class="price">$100,000<span>/start</span></div>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> Full Service Planning</li>
+                        <li><i class="fa-solid fa-check"></i> Complete Design & Styling</li>
+                        <li><i class="fa-solid fa-check"></i> Comprehensive Budgeting</li>
+                        <li><i class="fa-solid fa-check"></i> Travel Arrangements</li>
+                        <li><i class="fa-solid fa-check"></i> Weekend Coordination</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline" style="border-color: #ddd; color: var(--secondary-color);">Choose Platinum</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section-padding faq-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="subtitle">Have Questions?</span>
+                <h2>Frequently Asked Questions</h2>
+            </div>
+            
+            <div class="faq-container reveal">
+                <div class="faq-item active">
+                    <div class="faq-question">
+                        How far in advance should we book?
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We recommend booking at least 12 to 18 months in advance, especially for popular dates and venues. However, we can sometimes accommodate shorter timelines depending on availability.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Do you plan destination weddings?
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! We love planning destination weddings. We have experience planning events in Italy, Mexico, Bali, and many other beautiful locations. We handle all the logistics so you can enjoy the journey.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What is your payment structure?
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Typically, we require a 50% deposit to secure your date, with the remaining 50% due 30 days before the wedding. Custom payment plans can be arranged for larger packages.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Can you work within our specific budget?
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolutely. We are skilled at maximizing value and can suggest creative alternatives to ensure you get the wedding you want without breaking the bank.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding contact-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="subtitle">Get in Touch</span>
+                <h2>Start Your Journey</h2>
+            </div>
+
+            <div class="contact-wrapper">
+                <!-- Contact Info -->
+                <div class="contact-info reveal">
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>Our Headquarters</h4>
+                            <p>123 Wedding Lane, Suite 400<br>New York, NY 10012</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>Phone Number</h4>
+                            <p>00000000<br>Mon-Fri, 9am - 6pm</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>Email Address</h4>
+                            <p>hussain@123gmail.com<br>bookings@eternalvows.com</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Embedded Map Placeholder -->
+                    <div style="margin-top: 30px; width: 100%; height: 200px; background: #eee; border-radius: 8px; overflow: hidden;">
+                        <img src="https://theeasternpavilion.co.uk/wp-content/uploads/2024/06/7-scaled.jpg" style="width: 100%; height: 100%; object-fit: cover;" alt="Map Location">
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form reveal">
+                    <form id="bookingForm" onsubmit="handleFormSubmit(event)">
+                        <div class="form-group">
+                            <label for="name" style="display:block; margin-bottom: 5px; font-weight: 500;">Full Names</label>
+                            <input type="text" id="name" class="form-control" placeholder="Your & Partner's Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" style="display:block; margin-bottom: 5px; font-weight: 500;">Email Address</label>
+                            <input type="email" id="email" class="form-control" placeholder="email@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="date" style="display:block; margin-bottom: 5px; font-weight: 500;">Wedding Date (Tentative)</label>
+                            <input type="date" id="date" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="message" style="display:block; margin-bottom: 5px; font-weight: 500;">Tell us about your dream wedding</label>
+                            <textarea id="message" class="form-control" placeholder="Style, guest count, location ideas..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; border: none;">Send Inquiry</button>
+                    </form>
+                    <!-- Success Message Container -->
+                    <div id="formMessage" style="display: none; margin-top: 20px; padding: 15px; background-color: #d4edda; color: #155724; border-radius: 5px; text-align: center;">
+                        <i class="fa-solid fa-check-circle"></i> Thank you! Your inquiry has been sent. We will contact you shortly.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <h3>Eternal Vows</h3>
+                    <p>Creating timeless celebrations of love. Let us help you design the wedding of your dreams with elegance and precision.</p>
+                    <div class="social-icons" style="margin-top: 20px;">
+                        <a href="#" style="color: #fff; margin-right: 15px; font-size: 1.2rem;"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" style="color: #fff; margin-right: 15px; font-size: 1.2rem;"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" style="color: #fff; margin-right: 15px; font-size: 1.2rem;"><i class="fa-brands fa-pinterest-p"></i></a>
+                        <a href="#" style="color: #fff; margin-right: 15px; font-size: 1.2rem;"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#portfolio">Portfolio</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">Wedding Planning</a></li>
+                        <li><a href="#">Event Design</a></li>
+                        <li><a href="#">Consultation</a></li>
+                        <li><a href="#">Destination Weddings</a></li>
+                        <li><a href="#">Vendors</a></li>
+                    </ul>
+                </div>
+                <div class="footer-newsletter">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe for latest wedding trends and tips.</p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed!');">
+                        <input type="email" placeholder="Your Email" required>
+                        <button type="submit"><i class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; <span id="year"></span> Eternal Vows Wedding Planners. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div id="backToTop">
+        <i class="fa-solid fa-arrow-up"></i>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            /* 1. Mobile Menu Toggle */
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const navLinks = document.getElementById('navLinks');
+            const navLinksItems = document.querySelectorAll('.nav-links li a');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                mobileMenuBtn.classList.toggle('open');
+            });
+
+            // Close mobile menu when a link is clicked
+            navLinksItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    mobileMenuBtn.classList.remove('open');
+                });
+            });
+
+            /* 2. Navbar Scroll Effect */
+            const navbar = document.getElementById('navbar');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            /* 3. Scroll Reveal Animation */
+            const revealElements = document.querySelectorAll('.reveal');
+
+            const revealOnScroll = () => {
+                const windowHeight = window.innerHeight;
+                const elementVisible = 150;
+
+                revealElements.forEach((element) => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    if (elementTop < windowHeight - elementVisible) {
+                        element.classList.add('active');
+                    }
+                });
+            };
+
+            window.addEventListener('scroll', revealOnScroll);
+            revealOnScroll(); // Trigger once on load
+
+            /* 4. Number Counter Animation */
+            const counters = document.querySelectorAll('.stat-item h3');
+            let hasCounted = false;
+
+            const startCounters = () => {
+                counters.forEach(counter => {
+                    const target = +counter.getAttribute('data-target');
+                    const increment = target / 100;
+                    
+                    const updateCounter = () => {
+                        const count = +counter.innerText;
+                        if(count < target) {
+                            counter.innerText = Math.ceil(count + increment);
+                            setTimeout(updateCounter, 20);
+                        } else {
+                            counter.innerText = target + "+";
+                        }
+                    };
+                    updateCounter();
+                });
+            };
+
+            const statsSection = document.querySelector('.stats-section');
+            
+            window.addEventListener('scroll', () => {
+                if(!hasCounted && window.scrollY > statsSection.offsetTop - window.innerHeight + 100) {
+                    startCounters();
+                    hasCounted = true;
+                }
+            });
+
+            /* 5. Gallery Filtering */
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Remove active class from all buttons
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    // Add active class to clicked button
+                    btn.classList.add('active');
+
+                    const filterValue = btn.getAttribute('data-filter');
+
+                    galleryItems.forEach(item => {
+                        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                            item.style.display = 'block';
+                            // Add animation
+                            item.style.animation = 'fadeIn 0.5s ease forwards';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            /* 6. Testimonial Slider */
+            let slideIndex = 0;
+            const slides = document.querySelectorAll('.testimonial-slide');
+            const dots = document.querySelectorAll('.dot');
+
+            window.currentSlide = (n) => {
+                showSlides(slideIndex = n);
+            };
+
+            const showSlides = (n) => {
+                slides.forEach(slide => slide.classList.remove('active'));
+                dots.forEach(dot => dot.classList.remove('active'));
+
+                slideIndex++;
+                if (slideIndex > slides.length) { slideIndex = 1 }
+                
+                // Handle manual override
+                if(n !== undefined) {
+                     slideIndex = n + 1; // 1-based for logic, 0-based for array
+                }
+
+                slides[slideIndex - 1].classList.add('active');
+                dots[slideIndex - 1].classList.add('active');
+                
+                // Reset timeout for auto-play
+                clearTimeout(slideTimeout);
+                slideTimeout = setTimeout(autoSlide, 5000);
+            };
+
+            const autoSlide = () => {
+                let nextIndex = slideIndex;
+                if (nextIndex >= slides.length) nextIndex = 0;
+                showSlides(nextIndex);
+            };
+
+            let slideTimeout = setTimeout(autoSlide, 5000);
+
+            /* 7. FAQ Accordion */
+            const faqItems = document.querySelectorAll('.faq-item');
+
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                question.addEventListener('click', () => {
+                    // Close other items
+                    faqItems.forEach(i => {
+                        if (i !== item) i.classList.remove('active');
+                    });
+                    // Toggle current
+                    item.classList.toggle('active');
+                });
+            });
+
+            /* 8. Back To Top Button */
+            const backToTopBtn = document.getElementById('backToTop');
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 500) {
+                    backToTopBtn.classList.add('show');
+                } else {
+                    backToTopBtn.classList.remove('show');
+                }
+            });
+
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            /* 9. Dynamic Year in Footer */
+            document.getElementById('year').innerText = new Date().getFullYear();
+        });
+
+        /* 10. Form Handling */
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const btn = event.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerText;
+            
+            // Simulate loading state
+            btn.innerText = 'Sending...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                // Hide form, show message
+                event.target.style.display = 'none';
+                document.getElementById('formMessage').style.display = 'block';
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
